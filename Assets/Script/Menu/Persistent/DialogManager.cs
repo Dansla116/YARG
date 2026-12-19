@@ -151,7 +151,8 @@ namespace YARG.Menu.Persistent
         /// Displays and returns a rename dialog.
         /// </summary>
         /// <inheritdoc cref="ShowDialog{ListDialog}(ListDialog)"/>
-        public RenameDialog ShowRenameDialog(string title, Action<string> renameAction)
+        public RenameDialog ShowRenameDialog(string title, Action<string> renameAction,
+            string initialValue = null, int? characterLimit = null)
         {
             var dialog = ShowDialog(_renameDialog);
 
@@ -164,7 +165,7 @@ namespace YARG.Menu.Persistent
             dialog.AddDialogButton("Menu.Common.Confirm", MenuData.Colors.ConfirmButton, SubmitAndClearDialog);
 
             // Make the dialog input field active so no mouse is required
-            dialog.ActivateInputField();
+            dialog.ActivateInputField(initialValue, characterLimit);
 
             return dialog;
         }
